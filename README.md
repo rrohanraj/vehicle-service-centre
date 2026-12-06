@@ -1,42 +1,93 @@
-# Vehicle Service Centre Job Card Management System
-Angular 19 + Spring Boot 3.4 (Java 17) + MySQL 8
+# Vehicle Service Centre — Job Card Management System
 
-## Install (Windows)
-JDK 17, MySQL Server 8 + Workbench, Node.js 22 LTS, IntelliJ IDEA Community (includes Maven), Postman, Git.
+A full-stack web application for managing end-to-end vehicle service workflows—from customer registration and service bookings to technician allocation, task-based cost estimation, and PDF job card generation.
 
-## Run
-1. Database: in MySQL Workbench run `database/schema.sql`, then `database/sample-data.sql` (once).
-2. Backend: open the `backend` folder in IntelliJ, let Maven download libraries.
-   In Run > Edit Configurations for `VscApplication`, add environment variable `DB_PASSWORD=<your MySQL password>`.
-   Run it. API: http://localhost:8080/api
-3. Frontend (Command Prompt):
-       cd frontend
-       npm install
-       npx ng serve
-   Open http://localhost:4200
+**Tech Stack:** Angular 19 • Spring Boot 3.4 (Java 17) • MySQL 8
 
-## API
-For customers, vehicles, service-bookings, technicians, job-cards:
-GET /api/{name}, GET /api/{name}/{id}, POST, PUT /{id}, DELETE /{id}
-Also: PATCH /api/job-cards/{id}/status, GET /api/job-cards/completed, GET /api/dashboard
+---
 
-## Rules
-- Registration number and business codes are unique.
-- One job card per booking.
-- OPEN -> IN_PROGRESS or ON_HOLD; IN_PROGRESS -> ON_HOLD or COMPLETED; ON_HOLD -> IN_PROGRESS; COMPLETED -> DELIVERED.
-- All tasks must be done before completion. With tasks, the estimate is their total.
-- Completed/delivered job cards cannot be deleted; referenced records cannot be deleted.
-- Technicians on leave cannot be newly allocated.
+## Features
+* **Workflow Management:** Track service bookings, technician assignments, and job card lifecycle stages.
+* **Task-Based Billing:** Automatic cost estimation calculated from individual repair tasks.
+* **Google Maps Integration:** Embedded maps and directions on customer and job card views.
+* **Reporting & Alerts:** Live stage distribution chart, delayed/upcoming service alerts, global search, and downloadable PDF job cards.
 
-## Additional features
-Google Maps integration (map and directions on customer and job card pages), job card PDF download, live stage chart, delayed/upcoming alerts, search.
+---
 
+## Prerequisites (Windows)
+* **Java:** JDK 17
+* **Database:** MySQL Server 8 + MySQL Workbench
+* **Frontend:** Node.js 22 LTS
+* **Tools:** IntelliJ IDEA Community (with bundled Maven), Git, Postman *(optional)*
 
-## ER diagram
+---
+
+## Getting Started
+
+### 1. Database Setup
+1. Open MySQL Workbench and connect to your local instance (default: `localhost:3306`, user: `root`).
+2. Execute `database/schema.sql` to create the tables.
+3. Execute `database/sample-data.sql` once to seed initial records.
+
+### 2. Backend Setup
+1. Open the `backend` folder in IntelliJ IDEA and wait for Maven to download dependencies.
+2. Go to **Run > Edit Configurations**, select `VscApplication`, and add the environment variable:
+   ```text
+   DB_PASSWORD=<your_mysql_password>
+   ```
+3. Run `VscApplication`. The API will start at `http://localhost:8080/api`.
+
+### 3. Frontend Setup
+Open a terminal in the project root and run:
+```bash
+cd frontend
+npm install
+npx ng serve
+```
+*(Optional: Add your Google Maps API key in `frontend/src/environments/environment.ts` to enable map views.)*
+
+Open `http://localhost:4200` in your browser.
+
+---
+
+## API Endpoints
+
+### Standard CRUD Resources
+Available for `customers`, `vehicles`, `service-bookings`, `technicians`, and `job-cards`:
+* `GET /api/{resource}` — List all records
+* `GET /api/{resource}/{id}` — Get record by ID
+* `POST /api/{resource}` — Create a new record
+* `PUT /api/{resource}/{id}` — Update an existing record
+* `DELETE /api/{resource}/{id}` — Delete a record
+
+### Custom Endpoints
+* `PATCH /api/job-cards/{id}/status` — Transition job card status
+* `GET /api/job-cards/completed` — Fetch completed job cards
+* `GET /api/dashboard` — Fetch summary metrics, stage chart data, and alerts
+
+---
+
+## Business Rules
+* **Uniqueness:** Vehicle registration numbers and business codes must be unique.
+* **1-to-1 Booking Mapping:** Only one job card can be generated per service booking.
+* **Status Transitions:**
+  * `OPEN` → `IN_PROGRESS` or `ON_HOLD`
+  * `IN_PROGRESS` → `ON_HOLD` or `COMPLETED`
+  * `ON_HOLD` → `IN_PROGRESS`
+  * `COMPLETED` → `DELIVERED`
+* **Completion & Estimates:** All assigned tasks must be marked done before moving a job card to `COMPLETED`. When tasks exist, the total estimate equals the sum of task costs.
+* **Deletion Constraints:** `COMPLETED` and `DELIVERED` job cards cannot be deleted. Records referenced by active dependencies cannot be deleted.
+* **Technician Availability:** Technicians currently on leave cannot be allocated to new job cards.
+
+---
+
+## Database ER Diagram
+
 ```mermaid
 erDiagram
-  CUSTOMER ||--o{ VEHICLE : owns
-  VEHICLE ||--o{ SERVICE_BOOKING : has
-  SERVICE_BOOKING ||--o| JOB_CARD : generates
-  TECHNICIAN ||--o{ JOB_CARD : works_on
+    CUSTOMER ||--o{ VEHICLE : owns
+    VEHICLE ||--o{ SERVICE_BOOKING : has
+    SERVICE_BOOKING ||--o| JOB_CARD : generates
+    TECHNICIAN ||--o{ JOB_CARD : works_on
+    JOB_CARD ||--o{ JOB_TASK : contains
 ```
