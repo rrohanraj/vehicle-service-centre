@@ -31,7 +31,6 @@ Also: PATCH /api/job-cards/{id}/status, GET /api/job-cards/completed, GET /api/d
 ## Additional features
 Google Maps integration (map and directions on customer and job card pages), job card PDF download, live stage chart, delayed/upcoming alerts, search.
 
-Optional: put a Google Maps Embed API key in `frontend/src/app/core/config.ts` (never commit it). Without a key the keyless Google Maps embed is used.
 
 ## ER diagram
 ```mermaid
