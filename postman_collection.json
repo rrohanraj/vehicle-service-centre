@@ -1,0 +1,915 @@
+{
+ "info": {
+  "name": "Vehicle Service Centre",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:8080/api"
+  }
+ ],
+ "item": [
+  {
+   "name": "customers",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/customers",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Get by id",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/customers/1",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/customers",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"customerCode\": \"CUS009\",\n  \"fullName\": \"Test Customer\",\n  \"phone\": \"9000000009\",\n  \"email\": \"test@example.com\",\n  \"address\": \"10, MG Road, Bengaluru 560001\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set(\"custId\", pm.response.json().customerId);",
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PUT",
+      "url": "{{base}}/customers/{{custId}}",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"customerCode\": \"CUS009\",\n  \"fullName\": \"Test Customer\",\n  \"phone\": \"9000000009\",\n  \"email\": \"test@example.com\",\n  \"address\": \"10, MG Road, Bengaluru 560001\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/customers/{{custId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vehicles",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/vehicles",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Get by id",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/vehicles/1",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/vehicles",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"registrationNumber\": \"KA03EF9012\",\n  \"make\": \"Honda\",\n  \"model\": \"Amaze\",\n  \"year\": 2023,\n  \"fuelType\": \"PETROL\",\n  \"customer\": {\n    \"customerId\": 1\n  },\n  \"odometerReading\": 100\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set(\"vehId\", pm.response.json().vehicleId);",
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PUT",
+      "url": "{{base}}/vehicles/{{vehId}}",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"registrationNumber\": \"KA03EF9012\",\n  \"make\": \"Honda\",\n  \"model\": \"Amaze\",\n  \"year\": 2023,\n  \"fuelType\": \"PETROL\",\n  \"customer\": {\n    \"customerId\": 1\n  },\n  \"odometerReading\": 100\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/vehicles/{{vehId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "technicians",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/technicians",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Get by id",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/technicians/1",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/technicians",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"technicianCode\": \"TEC009\",\n  \"fullName\": \"Test Technician\",\n  \"skillArea\": \"Electrical\",\n  \"phone\": \"9000000019\",\n  \"availabilityStatus\": \"AVAILABLE\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set(\"techId\", pm.response.json().technicianId);",
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PUT",
+      "url": "{{base}}/technicians/{{techId}}",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"technicianCode\": \"TEC009\",\n  \"fullName\": \"Test Technician\",\n  \"skillArea\": \"Electrical\",\n  \"phone\": \"9000000019\",\n  \"availabilityStatus\": \"AVAILABLE\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/technicians/{{techId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "service-bookings",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/service-bookings",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Get by id",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/service-bookings/1",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Create",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/service-bookings",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"bookingNumber\": \"BKG011\",\n  \"vehicle\": {\n    \"vehicleId\": 4\n  },\n  \"bookingDate\": \"2026-12-06\",\n  \"preferredDate\": \"2026-12-07\",\n  \"complaint\": \"Engine check light is on\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set(\"bookId\", pm.response.json().bookingId);",
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PUT",
+      "url": "{{base}}/service-bookings/{{bookId}}",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"bookingNumber\": \"BKG011\",\n  \"vehicle\": {\n    \"vehicleId\": 4\n  },\n  \"bookingDate\": \"2026-12-06\",\n  \"preferredDate\": \"2026-12-07\",\n  \"complaint\": \"Engine check light is on\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/service-bookings/{{bookId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "job-cards",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/job-cards",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Get by id",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/job-cards/1",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Create (booking 7 is scheduled)",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/job-cards",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jobCardNumber\": \"JOB009\",\n  \"booking\": {\n    \"bookingId\": 7\n  },\n  \"technician\": {\n    \"technicianId\": 3\n  },\n  \"openedDate\": \"2026-12-06\",\n  \"promisedDate\": \"2026-12-08\",\n  \"labourEstimate\": 800\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set(\"jobId\", pm.response.json().jobCardId);",
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Update",
+     "request": {
+      "method": "PUT",
+      "url": "{{base}}/job-cards/{{jobId}}",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jobCardNumber\": \"JOB009\",\n  \"booking\": {\n    \"bookingId\": 7\n  },\n  \"technician\": {\n    \"technicianId\": 3\n  },\n  \"openedDate\": \"2026-12-06\",\n  \"promisedDate\": \"2026-12-08\",\n  \"labourEstimate\": 900\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete (open job allowed)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/job-cards/{{jobId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Scenarios (run in order)",
+   "item": [
+    {
+     "name": "1 Duplicate vehicle registration (409)",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/vehicles",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"registrationNumber\": \"KA01AB1234\",\n  \"make\": \"Honda\",\n  \"model\": \"Amaze\",\n  \"year\": 2023,\n  \"fuelType\": \"PETROL\",\n  \"customer\": {\n    \"customerId\": 1\n  },\n  \"odometerReading\": 100\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "2 Invalid estimate (400)",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/job-cards",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jobCardNumber\": \"JOB010\",\n  \"booking\": {\n    \"bookingId\": 7\n  },\n  \"technician\": {\n    \"technicianId\": 3\n  },\n  \"openedDate\": \"2026-12-06\",\n  \"promisedDate\": \"2026-12-08\",\n  \"labourEstimate\": -5\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "3 Invalid phone (400)",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/customers",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"customerCode\": \"CUS010\",\n  \"fullName\": \"Test Customer\",\n  \"phone\": \"123\",\n  \"email\": \"test@example.com\",\n  \"address\": \"10, MG Road, Bengaluru 560001\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "4 Create job card from booking 7",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/job-cards",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jobCardNumber\": \"JOB009\",\n  \"booking\": {\n    \"bookingId\": 7\n  },\n  \"technician\": {\n    \"technicianId\": 3\n  },\n  \"openedDate\": \"2026-12-06\",\n  \"promisedDate\": \"2026-12-08\",\n  \"labourEstimate\": 800\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set(\"flowId\", pm.response.json().jobCardId);",
+         "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "5 Second job card for same booking (409)",
+     "request": {
+      "method": "POST",
+      "url": "{{base}}/job-cards",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jobCardNumber\": \"JOB011\",\n  \"booking\": {\n    \"bookingId\": 7\n  },\n  \"technician\": {\n    \"technicianId\": 3\n  },\n  \"openedDate\": \"2026-12-06\",\n  \"promisedDate\": \"2026-12-08\",\n  \"labourEstimate\": 800\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "6 Skip status Open to Completed (409)",
+     "request": {
+      "method": "PATCH",
+      "url": "{{base}}/job-cards/{{flowId}}/status",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jobStatus\": \"COMPLETED\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "7 Open to In Progress (200)",
+     "request": {
+      "method": "PATCH",
+      "url": "{{base}}/job-cards/{{flowId}}/status",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jobStatus\": \"IN_PROGRESS\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "8 In Progress to Completed (200)",
+     "request": {
+      "method": "PATCH",
+      "url": "{{base}}/job-cards/{{flowId}}/status",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jobStatus\": \"COMPLETED\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "9 Delete completed job card (409)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/job-cards/{{flowId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "10 Completed jobs report (200)",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/job-cards/completed",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "11 Dashboard (200)",
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/dashboard",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "12 Delete customer with vehicles (409)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base}}/customers/1",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
